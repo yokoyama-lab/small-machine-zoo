@@ -29,6 +29,7 @@ import LeanUniv.U5_45
 import LeanUniv.U6_37
 import LeanUniv.U7_32
 import LeanUniv.U8_28
+import LeanUniv.U9_27
 import LeanUniv.BlockHalt
 
 namespace URTM.Univ.MergeBlocks
@@ -163,5 +164,31 @@ theorem isUTMStrict_U : Spec.IsUTMStrict U :=
   isUTMStrict_mapQ (s := id) strong U_det (symMap_primrec _) Primrec.id rfl rfl (by decide)
 
 end M8_26
+
+/-! ### (9,27) → (9,26): 28 ↦ 5 -/
+
+namespace M9_26
+open URTM.Gen.KB9_27 (spB TpyB)
+
+/-- Symbol 28 ↦ 5. -/
+def h : ℕ → ℕ := symMap [(28, 5)]
+
+/-- **URTM(9,26)**: URTM(9,27) with one pair of symbols merged. -/
+def U : List Quint := mapQ h U9_27.U
+
+theorem U_counts : Spec.NStates U = 9 ∧ Spec.NSyms U = 26 := by decide +kernel
+theorem U_det : Spec.Deterministic U := by decide +kernel
+theorem U_rev : Spec.Reversible U := by decide +kernel
+
+/-- The strong form of Def. 7.1 for URTM(9,27). -/
+theorem strong : IsUTMStrictHalt U9_27.U (List.range 6) :=
+  BlockHalt.isUTMStrictHalt_block15 spB TpyB U9_27.hsim U9_27.U_det (by decide +kernel)
+    (by decide +kernel) (by decide +kernel)
+
+/-- **URTM(9,26) is a UTM in the strict sense of Morita Def. 7.1.** -/
+theorem isUTMStrict_U : Spec.IsUTMStrict U :=
+  isUTMStrict_mapQ (s := id) strong U_det (symMap_primrec _) Primrec.id rfl rfl (by decide)
+
+end M9_26
 
 end URTM.Univ.MergeBlocks

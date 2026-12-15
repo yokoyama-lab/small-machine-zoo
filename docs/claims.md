@@ -27,7 +27,7 @@ The paper's `rho` is named `s` in the symbol-merging source. Its machine index
 | The disjoint-ranges machine with four states and 88 symbols is universal in the sense of the definition | `URTM.Univ.Final4_88.exists_urtm_4_88` in [Final4_88.lean](../lean-univ/LeanUniv/Final4_88.lean); the witness is the four-state conversion of `(10,8)` with its states renamed to `Fin 4` (`URTM.Univ.U4_88.U_is_conv` in [U4_88.lean](../lean-univ/LeanUniv/U4_88.lean)); CTSH simulation `URTM.CTSH.U4_88B.urtm4_88B_simulates_ctsh` in [CTSH4_88BMain.lean](../lean/URTM/CTSH4_88BMain.lean), carried over by the renaming lemmas of [KStateRen.lean](../lean/URTM/KStateRen.lean) |
 | The reverse-counting machine with four states and 48 symbols simulates an arbitrary CTSH, and it is universal in the sense of the definition | `URTM.CTSH.U4_48.urtm4_48_simulates_ctsh` in [CTSH4_48Main.lean](../lean/URTM/CTSH4_48Main.lean); general theorem `URTM.KStateEps.econv_main` in [KStateEps.lean](../lean/URTM/KStateEps.lean); universality `URTM.Univ.Final4_48.exists_urtm_4_48` in [Final4_48.lean](../lean-univ/LeanUniv/Final4_48.lean), through the same table as a block conversion (`URTM.CTSH.U4_48B.same_as_eps` in [CTSH4_48BMain.lean](../lean/URTM/CTSH4_48BMain.lean)) |
 | The six machines of the block-decomposition table, their counts, and their universality | `URTM.Univ.FinalBlocks.exists_urtm_<m>_<n>` in [FinalBlocks.lean](../lean-univ/LeanUniv/FinalBlocks.lean); `blocks_<m>_<n>` in FinalFormulas.lean |
-| Merging the fixed tables of the block-decomposition table removes one to three symbols | `URTM.Univ.FinalMerge.exists_urtm_4_45`, `5_42`, `6_36`, `7_31`, `8_26` in [FinalMerge.lean](../lean-univ/LeanUniv/FinalMerge.lean) (five of the six tables; see the list at the end) |
+| Merging the fixed tables of the block-decomposition table removes one to three symbols | `URTM.Univ.FinalMerge.exists_urtm_4_45`, `5_42`, `6_36`, `7_31`, `8_26`, `9_26` in [FinalMerge.lean](../lean-univ/LeanUniv/FinalMerge.lean) (all six tables) |
 | Theorem (symbol merging) | `URTM.Univ.SymMerge.isUTMStrict_mapQ` in [SymMerge.lean](../lean-univ/LeanUniv/SymMerge.lean) |
 | Relaxed conflict condition: quintuples that become the same quintuple after merging are kept as one | `URTM.Univ.SymMergeDedup.isUTMStrict_congr` in [SymMergeDedup.lean](../lean-univ/LeanUniv/SymMergeDedup.lean) (tables with the same members agree on `IsUTMStrict`); used for `(4,41)`, `(5,37)`, and `(5,38)`, whose table `U` is the merged table with its repeated quintuples removed ([SymMerge4_41.lean](../lean-univ/LeanUniv/SymMerge4_41.lean), [SymMerge5_37.lean](../lean-univ/LeanUniv/SymMerge5_37.lean), [SymMerge5_38.lean](../lean-univ/LeanUniv/SymMerge5_38.lean)) |
 | Numbers of symbols before and after symbol merging | `UB_counts` and `U_counts` in `SymMerge<m>_<n>.lean`, for example [SymMerge4_41.lean](../lean-univ/LeanUniv/SymMerge4_41.lean) |
@@ -115,8 +115,6 @@ minimality.
   mapped to Lean theorems here.
 - The search table with 137 states before state merging. Lean checks the
   merged `(85,2)` table, not the table before merging.
-- Merging the fixed `(9,27)` table (to 26 symbols). The other five tables of
-  the block-decomposition table are covered by FinalMerge.lean.
 - The remark that three states cannot be reached by block decomposition and
   merging of roles is an argument in the paper.
 - The table of independently counted states and symbols is, as the paper
