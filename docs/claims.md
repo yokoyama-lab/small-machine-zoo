@@ -194,6 +194,76 @@ pseudo-states. These theorems were proved as parts of a case analysis of
 four-state, two-symbol tables. That analysis is not complete, and this
 snapshot makes no claim about four states and two symbols as a whole.
 
+### CTSH simulation by six earlier tables
+
+These tables are dominated by the current record points. Each theorem states
+that the table is deterministic and reversible, has the stated numbers of
+states and symbols, and simulates an arbitrary CTSH in the three-clause form of
+the `(4,48)` theorem above (halting forward, halting backward, and equivalence
+of nonhalting). They are CTSH simulation theorems; this snapshot has no
+`IsUTMStrict` theorem for these six tables.
+
+| Point | Lean identifier | Construction |
+|---|---|---|
+| `(6,48)` | `URTM.CTSH.U6_48.urtm6_48_simulates_ctsh` in [CTSH6_48Main.lean](../lean/URTM/CTSH6_48Main.lean) | The dense form of the conversion with three states per block, applied to `(10,8)` |
+| `(6,39)` | `URTM.CTSH.U6_39.urtm6_39_simulates_ctsh` in [CTSH6_39Main.lean](../lean/URTM/CTSH6_39Main.lean) | The reverse-counting block conversion of `(10,8)` |
+| `(8,30)` | `URTM.CTSH.U8_30.urtm8_30_simulates_ctsh` in [CTSH8_30Main.lean](../lean/URTM/CTSH8_30Main.lean) | The reverse-counting block conversion of `(17,5)` |
+| `(11,22)` | `URTM.CTSH.U11_22.urtm11_22_simulates_ctsh` in [CTSH11_22Main.lean](../lean/URTM/CTSH11_22Main.lean) | The reverse-counting block conversion of `(15,6)` |
+| `(12,21)` | `URTM.CTSH.U12_21.urtm12_21_simulates_ctsh` in [CTSH12_21Main.lean](../lean/URTM/CTSH12_21Main.lean) | The reverse-counting block conversion of `(32,3)` |
+| `(94,2)` | `URTM.CTSH.U94_2.urtm94_2_simulates_ctsh` in [CTSH94_2Main.lean](../lean/URTM/CTSH94_2Main.lean) | The two-symbol conversion of `(24,4)` followed by a merge of states |
+
+### Lower bounds inside the families of the state-reducing conversions
+
+Each bound quantifies over the stated family only. The number of symbols is
+the length of a list that contains every symbol read or written by a rule of
+the converted table, or the length of the symbol universe of the conversion,
+as stated.
+
+| Statement | Lean identifier |
+|---|---|
+| For the reverse-counting four-state conversion of `(10,8)`, with any numbering `off` and any maximum `M` satisfying `EGood` and any enumeration of the states, every list covering the symbols of the rules has at least 48 elements; the table of `(4,48)` is a member of the family and attains 48. The sentinels and the directions of counting are fixed | `URTM.Opt4_48.optimal_all`, `attained`, `optimal` in [Opt4_48.lean](../lean/URTM/Opt4_48.lean); general lemma `URTM.EpsOpt.alphabet_ge` in [EpsOpt.lean](../lean/URTM/EpsOpt.lean) |
+| For the sparse four-state conversion of `(13,7)`, every duplicate-free enumeration of all states gives a symbol universe of at least 79 elements, and the chosen enumeration gives 79. The numbering is of the form that assigns `1..m₊` to the states of one direction and `m₊+1..m` to the others | `URTM.Opt4_79.optimal`, `optimal_all` in [Opt4_79.lean](../lean/URTM/Opt4_79.lean); `URTM.SparseOpt.cost_ge`, `sparseUniverse_length` in [SparseOpt.lean](../lean/URTM/SparseOpt.lean) |
+| For the sparse conversion with three states per block, with any layout satisfying `Good` that has two blocks for `(10,8)` or three blocks for `(15,6)`, every list covering the symbols has at least 45 or 37 elements, respectively | `URTM.OptPure.U6_45.optimal_all`, `URTM.OptPure.U9_37.optimal_all` in [OptPure.lean](../lean/URTM/OptPure.lean); general lemmas in [PureOpt.lean](../lean/URTM/PureOpt.lean) |
+| In the five-state form of the conversion, no table that merges the roles `H` and `D` and contains the forced rules is deterministic. The general statement and its instances for the six machines `(10,8)`, `(13,7)`, `(15,6)`, `(17,5)`, `(24,4)`, and `(32,3)` | `URTM.KState5.hd_merge_not_det` in [KState5.lean](../lean/URTM/KState5.lean); `URTM.Five.hd_impossible10_8`, `hd_impossible13_7`, `hd_impossible15_6`, `hd_impossible17_5`, `hd_impossible24_4`, `hd_impossible32_3` in [Five.lean](../lean/URTM/Five.lean) |
+
+These theorems do not bound other designs of the conversions, and they do not
+compare tables obtained from different source machines.
+
+### Small universal Turing machines of the literature (not reversible)
+
+The package also contains Lean proofs that seven small universal Turing
+machines of the literature simulate the systems that their papers state. These
+machines are not reversible; they are included because the proofs use the same
+machine model and tape lemmas. Each theorem has the same three clauses: if the
+simulated system halts, the machine halts and the halting word is read from
+its tape by an explicit `readout`; if the machine halts, the system halts with
+that word; the system does not halt if and only if the machine does not halt.
+The rule tables are part of the Lean files.
+
+| Machine | Simulated systems and hypotheses | Lean identifier |
+|---|---|---|
+| Neary and Woods `U_{9,3}` (9 states, 3 symbols) | Every bi-tag system with `Valid` (`q ≥ 1`, `h ≥ 2`), on words with one `E` symbol and at least two `A` symbols (`WF`) | `UTM.NW93.u93_universal` in [NW93Paper.lean](../lean/UTM/NW93Paper.lean) |
+| Neary and Woods `U_{5,5}` | Every bi-tag system with `Valid`, on words with one `E` symbol and at least one `A` symbol (`WF1`) | `UTM.NW55.u55_universal` in [NW55Paper.lean](../lean/UTM/NW55Paper.lean) |
+| Neary and Woods `U_{6,4}` | As for `U_{5,5}` | `UTM.NW64.u64_universal` in [NW64Paper.lean](../lean/UTM/NW64Paper.lean) |
+| Neary and Woods `U_{15,2}` | As for `U_{5,5}` | `UTM.NW152.u152_universal` in [NW152Paper.lean](../lean/UTM/NW152Paper.lean) |
+| Kudlek and Rogozhin `UTM(3,9)` | Every 2-tag system with `Valid`, on words for which every reachable word has length at least 2 (`hlen`); the terminal mark of the initial tape is either of the two symbols used in the paper's example | `UTM.KR39.Tag.kr39_universal` in [KR39.lean](../lean/UTM/KR39.lean) |
+| Rogozhin `UTM(4,6)` | 2-tag systems with `Valid` whose right-hand sides all begin with `a_n a_n` (`Form`; the paper's class `T₂` is the corollary), on words of length at least 2; the readout gives the halting word without its first two letters, followed by the halting symbol | `UTM.R46.Tag.r46_universal`, `r46_universal_T2` in [R46.lean](../lean/UTM/R46.lean) |
+| Rogozhin `UTM(2,18)` | Every 2-tag system with `Valid`, under `hlen` | `UTM.R218.Tag.r218_universal` in [R218.lean](../lean/UTM/R218.lean) |
+
+The sources are T. Neary and D. Woods, Four small universal Turing machines,
+*Fundamenta Informaticae* 91 (2009) 123–144; M. Kudlek and Yu. Rogozhin, A
+universal Turing machine with 3 states and 9 symbols, DLT 2001, LNCS 2295
+(2002) 311–318; and Yu. Rogozhin, Small universal Turing machines,
+*Theoretical Computer Science* 168 (1996) 215–240.
+
+Outside Lean: the universality of bi-tag systems and of 2-tag systems, the
+reduction of general 2-tag systems to the class `T₂` (Lemma 8.1 of Rogozhin's
+paper), and all statements about running time. The hypotheses above are
+stated because the machines do not simulate the excluded cases as encoded;
+`h ≥ 2`, `hlen`, and the two-`A`-symbol condition of `U_{9,3}` are of this
+kind. The comparison of the Lean tables with the tables of the papers was made
+in the development repository and is not reproduced by this package.
+
 ## Statements without a Lean theorem in this repository
 
 - The improved three-state conversion applied to the other five original

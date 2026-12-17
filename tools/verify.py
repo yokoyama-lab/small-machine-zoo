@@ -35,7 +35,8 @@ def check_roots():
     manifest = json.loads((ROOT/'docs/source-manifest.json').read_text())
     for key, entry in [('existence_roots','lean-univ/LeanUniv.lean'),
                        ('nonexistence_roots','legacy/small-urtm/lean-meta/URTMMeta.lean'),
-                       ('trace_roots','lean/PaperTraces.lean')]:
+                       ('trace_roots','lean/PaperTraces.lean'),
+                       ('classic_utm_roots','lean/UTM.lean')]:
         imported = [x.split()[1] for x in (ROOT/entry).read_text().splitlines()
                     if x.startswith('import ')]
         if sorted(imported) != sorted(manifest[key]):
@@ -44,20 +45,21 @@ def check_roots():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--target', choices=['all','existence','nonexistence','traces'], default='all')
+    parser.add_argument('--target', choices=['all','existence','nonexistence','traces','classic'], default='all')
     args = parser.parse_args()
     logs = ROOT / 'out/verification'
     logs.mkdir(parents=True, exist_ok=True)
     check_copies()
     check_roots()
-    for name, project, target in [
-        ('existence','lean-univ','LeanUniv'),
-        ('nonexistence','legacy/small-urtm/lean-meta','URTMMeta'),
-        ('traces','lean','PaperTraces'),
+    for name, project, target, sweep in [
+        ('existence','lean-univ','LeanUniv','tests/AxSweep.lean'),
+        ('nonexistence','legacy/small-urtm/lean-meta','URTMMeta','tests/AxSweep.lean'),
+        ('traces','lean','PaperTraces','tests/AxSweep.lean'),
+        ('classic','lean','UTM','tests/AxSweepUTM.lean'),
     ]:
         if args.target not in ('all',name): continue
         run(['lake','build',target],project,logs/(name+'-build.log'))
-        run(['lake','env','lean','tests/AxSweep.lean'],project,logs/(name+'-axioms.log'))
+        run(['lake','env','lean',sweep],project,logs/(name+'-axioms.log'))
     print('All requested checks passed.', flush=True)
 
 if __name__ == '__main__':

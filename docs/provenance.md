@@ -155,6 +155,20 @@ the certificates, so the generators are not needed to verify them. Some
 comments of the new files are in Japanese or name documents, directories, and
 tools of the development repository that are not part of this package.
 
+A second part of the 2026-12-17 update, from the same revision, added the
+existence roots `URTM.Opt4_48`, `URTM.Opt4_79`, `URTM.OptPure`, `URTM.PureOpt`,
+`URTM.SparseOpt`, `URTM.EpsOpt`, `URTM.CTSH6_48Main`, `URTM.CTSH6_39Main`,
+`URTM.CTSH8_30Main`, `URTM.CTSH94_2Main`, `URTM.CTSH11_22Main`,
+`URTM.CTSH12_21Main`, `URTM.KState5`, and `URTM.Five` (14 modules, all new),
+and the 25 modules of `lean/UTM`, which prove the simulation theorems of seven
+small universal Turing machines of the literature. The `UTM` modules form a
+fourth verification target: the library `UTM` of `lean/`, with the new entry
+module `lean/UTM.lean`, the roots `classic_utm_roots` of the manifest, and the
+audit driver `lean/tests/AxSweepUTM.lean`. Their rule tables are part of the
+Lean files. In the development repository the tables were compared with the
+tables of the source papers by extraction scripts or by two independent
+transcriptions; those scripts and the papers are not part of this package.
+
 The extraction preserves the two separate proof environments and their relative
 paths. The verification script checks the copied specification and universality
 definitions for agreement, builds the selected proof roots, and audits their

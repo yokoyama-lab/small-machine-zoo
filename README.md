@@ -58,6 +58,14 @@ not in the paper. They are listed with their Lean names and their scope in
   fixed block table (17 points), and the tables that follow `(10,7)` or `(9,8)`
   step by step on two fixed inputs;
 - a small library on the set of realizable points `(m,n)`;
+- CTSH simulation theorems for six earlier tables, and lower bounds inside the
+  families of the state-reducing conversions (for example, 48 symbols is the
+  minimum of the reverse-counting four-state conversion of `(10,8)`);
+- proofs that seven small universal Turing machines of the literature, which
+  are not reversible (Neary and Woods `U_{9,3}`, `U_{5,5}`, `U_{6,4}`,
+  `U_{15,2}`; Kudlek and Rogozhin `UTM(3,9)`; Rogozhin `UTM(4,6)`,
+  `UTM(2,18)`), simulate bi-tag systems or 2-tag systems under the stated
+  hypotheses;
 - further conditions under which a table is not universal, a reversible
   machine that no two-state RTM simulates, and nonexistence of weakly universal
   two-state RTMs on periodic backgrounds when halting ends a computation.
@@ -97,6 +105,7 @@ published trace checks. It is a substantial build; see the
 | `legacy/small-urtm/lean-meta/` | Computability, nonexistence theorems, and copied definitions |
 | `legacy/small-urtm/lean/` | Decision procedures and the finite three-state enumeration |
 | `tools/` | Fetching source data, regenerating tables, and verification |
+| `lean/UTM/` | Simulation proofs for seven small universal Turing machines of the literature (not reversible) |
 | `results/`, `autoresearch/frontier/search_lib/records/` | Construction parameters used by the generators |
 | `paper/` | Short and extended manuscript sources and PDFs |
 | `tables/` | Plain-text quintuple tables of the seven new URTMs of the paper and of the machines obtained later |
