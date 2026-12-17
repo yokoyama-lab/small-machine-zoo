@@ -45,6 +45,26 @@ modules are part of this source snapshot and are built by the existence target
 `paper/` still describes the earlier 13 points. As before, these are upper
 bounds by construction, not claims of minimality.
 
+## Further results (added 2026-12-17)
+
+This snapshot also contains theorems of the development repository that are
+not in the paper. They are listed with their Lean names and their scope in
+[docs/claims.md](docs/claims.md#further-results-of-the-development-repository-added-2026-12-17):
+
+- existence of the intermediate points `(9,10)`, `(9,9)`, and `(11,7)`, and a
+  general theorem that carries a CTSH simulation from a table to a recoloured
+  table;
+- lower bounds inside two families of constructions: the symbol merges of each
+  fixed block table (17 points), and the tables that follow `(10,7)` or `(9,8)`
+  step by step on two fixed inputs;
+- a small library on the set of realizable points `(m,n)`;
+- further conditions under which a table is not universal, a reversible
+  machine that no two-state RTM simulates, and nonexistence of weakly universal
+  two-state RTMs on periodic backgrounds when halting ends a computation.
+
+None of these is a claim of minimality over all URTMs. Whether a four-state,
+two-symbol URTM exists remains open.
+
 Lean checks the formal theorems relative to the definitions. This does not
 establish that the definitions faithfully capture Morita's definitions, in
 particular his definition of universality. Read the qualifications in the paper
@@ -87,8 +107,8 @@ them. The `legacy` path preserves the dependency layout and contains only the
 retained proof dependencies and generator helpers, not the development history.
 Some dependency modules retain historical comments about earlier records; the
 scope of the Lean code in this snapshot is the 13 points listed in the paper, the six
-points listed under "Current record points", and the 14 machines of `FinalAgree.dims`
-(the paper's 13 points and `(9,14)`).
+points listed under "Current record points", the 14 machines of `FinalAgree.dims`
+(the paper's 13 points and `(9,14)`), and the theorems listed under "Further results".
 
 Morita's original machine descriptions are fetched from their public source,
 checked against a fixed SHA-256, and regenerated locally. Original data,

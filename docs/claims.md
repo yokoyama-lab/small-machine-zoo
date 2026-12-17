@@ -105,6 +105,95 @@ With these, the non-dominated points are `(3,600)`, `(4,38)`, `(5,36)`,
 `(32,3)`, and `(85,2)`. These are upper bounds by construction, not claims of
 minimality.
 
+## Further results of the development repository (added 2026-12-17)
+
+The following theorems were proved in the development repository and were not
+part of earlier snapshots. Their modules are built and audited by the same
+verification script. Each item states its scope; none of them is a claim of
+minimality over all URTMs, and none settles the four-state, two-symbol case.
+
+### Existence: intermediate points
+
+These points are dominated by the current record points. They are steps of the
+constructions of `(10,7)` and `(9,8)`.
+
+| Point | Lean identifier | Construction |
+|---|---|---|
+| `(9,10)` | `URTM.Univ.Final9_10.exists_urtm_9_10` in [Final9_10.lean](../lean-univ/LeanUniv/Final9_10.lean) | The table of `(9,14)` with four pairs of symbols merged |
+| `(9,9)` | `URTM.Univ.Final9_9.exists_urtm_9_9` in [Final9_9.lean](../lean-univ/LeanUniv/Final9_9.lean) | The table of `(9,14)` with five pairs of symbols merged; the decoder reads the merged symbols back according to the halting state |
+| `(11,7)` | `URTM.Univ.Final11_7.exists_urtm_11_7` in [Final11_7.lean](../lean-univ/LeanUniv/Final11_7.lean) | Morita's `(13,7)` with two pairs of states merged, the differences carried by rewriting symbols during sweeps |
+
+Each has the variants `_book`, `_blank`, and `_moritaCount`. The two forms of
+symbol merging used here are `URTM.Univ.SymMergeMod.isUTMStrict_mapQ_mod`
+([SymMergeMod.lean](../lean-univ/LeanUniv/SymMergeMod.lean); the merged symbols
+only have to agree under a map through which the decoder reads) and
+`URTM.Univ.SymMergeState.isUTMStrict_mapQ_st`
+([SymMergeState.lean](../lean-univ/LeanUniv/SymMergeState.lean); one readback
+map per halting state).
+
+### Conversion: lockstep recolouring
+
+| Statement | Lean identifier / module |
+|---|---|
+| If a parent table simulates CTSHs and a child table is related to it by a recolouring of the tape by zones and a map of states that passes a finite check, then the child satisfies the same three clauses of CTSH simulation | `URTM.Lockstep.recolor_simulates` (abstract form `lockstep_simulates`) in [Lockstep.lean](../lean/URTM/Lockstep.lean) |
+| The CTSH simulation of `(11,7)`, proved again from that of `(13,7)` and the theorem above; the statement is the original one | `URTM.CTSH.U11_7L.urtm11_7_simulates_ctsh_lockstep`, `same_statement` in [CTSH11_7Lockstep.lean](../lean/URTM/CTSH11_7Lockstep.lean) |
+
+### Lower bounds inside two families of constructions
+
+Both results fix a table and bound the number of symbols of every table
+obtained from it in one specific way. They say nothing about other
+constructions.
+
+| Statement | Lean identifier / module |
+|---|---|
+| A certificate-checked lower bound on the number of symbols of any deterministic and reversible table that contains the image of a table `B` under a map of symbols | `URTM.Univ.SymMergeMin.lowerBound`, `lowerBound_mapQ`, `lowerBound_range` in [SymMergeMin.lean](../lean-univ/LeanUniv/SymMergeMin.lean) |
+| For each of the 17 symbol-merging points `(4,38)`, `(4,40)`, `(4,41)`, `(4,42)`, `(4,43)`, `(5,36)`, `(5,37)`, `(5,38)`, `(5,39)`, `(6,28)`, `(6,29)`, `(6,30)`, `(7,26)`, `(7,28)`, `(8,21)`, `(8,22)`, `(9,21)`: the number of symbols is the least among the symbol merges of its fixed block table that keep determinism and reversibility. The block conversion and the states are fixed | `URTM.Univ.FinalSymMergeMin.min_<k>_<m>` in [FinalSymMergeMin.lean](../lean-univ/LeanUniv/FinalSymMergeMin.lean); certificates in `SymMergeMin<k>_<m>.lean` |
+| The same kind of bound with a map of states added, and its form for merged states | `URTM.Univ.LockstepMin.lowerBound`, `merge_bound` in [LockstepMin.lean](../lean-univ/LeanUniv/LockstepMin.lean) |
+| Lockstep children: a table `T` is a lockstep child of `P` on an input for `N` steps if, with a map of states and a map of symbols, `T` follows the run of `P` step by step in state and head position. The rows of the history table of the run lie in every deterministic lockstep child | `URTM.Univ.LockstepBridge.Lockstep`, `image_of_lockstep`, `Lockstep.comp` in [LockstepBridge.lean](../lean-univ/LeanUniv/LockstepBridge.lean) |
+| Every deterministic and reversible lockstep child of `(10,7)` (without its two halting quintuples; two fixed inputs, 459 steps) has at least 7 symbols, and at least 8 symbols if it has at most 9 states or merges two source states. Both bounds are attained, by `(10,7)` itself and by `(9,8)` | `URTM.Univ.FinalLockstepMin.lockstep_10_7_syms`, `lockstep_10_7_states_syms`, `lockstep_10_7_no_9_7`, `lockstep_10_7_merge`, `lockstep_10_7_self`, `lockstep_10_7_child_9_8`, `lockstep_10_7_grandchild` in [FinalLockstepMin.lean](../lean-univ/LeanUniv/FinalLockstepMin.lean) |
+| Every deterministic and reversible lockstep child of `(9,8)` (same inputs and steps) has at least 8 symbols | `lockstep_9_8_syms`, `lockstep_9_8_self` in the same file |
+
+The lockstep bounds quantify over the child table and the two maps. The parent
+table, the two inputs, and the number of steps are fixed. They do not show
+that `(10,7)` is minimal or that no URTM with 9 states and 7 symbols exists:
+simulations in which the state of the child is not a function of the state of
+the parent, block conversions, and other parents are outside the family.
+
+### A small library on realizable points
+
+| Statement | Lean identifier / module |
+|---|---|
+| `Realized m n`: a deterministic and reversible table with `m` states and `n` symbols satisfies `IsUTMStrict`. It is closed upwards in both coordinates | `URTM.Lib.Realized`, `Realized.succ_states`, `Realized.succ_syms`, `Realized.mono`, `not_realized_anti` in [Lib/Size.lean](../lean-univ/LeanUniv/Lib/Size.lean) |
+| Conservative extensions of a table keep halting and `IsUTMStrict` | `URTM.Lib.ConservativeExt.haltsAt_iff`, `simulatesStrict_of_conservativeExt`, `IsUTMStrict.of_conservativeExt` in [Lib/Extension.lean](../lean-univ/LeanUniv/Lib/Extension.lean) |
+| Strict simulation is reflexive and transitive, and carries `IsUTMStrict` | [Lib/Simulation.lean](../lean-univ/LeanUniv/Lib/Simulation.lean); basic facts on steps and IDs in [Lib/Semantics.lean](../lean-univ/LeanUniv/Lib/Semantics.lean) |
+| The tape of this formalization and Mathlib's `Turing.Tape` with `StateTransition.eval` | `URTM.Lib.MathlibTape.respects`, `halts_toID_iff`, `haltsAt_corr` in [Lib/MathlibTape.lean](../lean-univ/LeanUniv/Lib/MathlibTape.lean) |
+| The 13 current record points are realized, no one of them dominates another, and every point above one of them is realized | `URTM.Lib.Records.realized_frontier`, `frontier_antichain`, `realized_of_above` in [LibRecords.lean](../lean-univ/LeanUniv/LibRecords.lean) |
+| No point with `m ≤ 2`, or `n ≤ 1`, or `m ≤ 3 ∧ n ≤ 2` is realized | `URTM.Lib.not_realized_region` in [LibBounds.lean](../legacy/small-urtm/lean-meta/URTMMeta/LibBounds.lean) (the other proof environment, with a copy of the definition of `Realized`) |
+
+### Definitions
+
+| Statement | Lean identifier / module |
+|---|---|
+| For deterministic tables, the formulation on string IDs implies `IsUTMStrict`; with the converse listed under "Definitions" above, the two are equivalent | `URTM.Univ.StringID.isUTMStrict_iff_moritaStrict` in [StringIDConv.lean](../lean-univ/LeanUniv/StringIDConv.lean) |
+| A decoder for which the output clause of a weaker form of the definition holds for every halting ID and every target, while the clause of `IsUTMStrict` fails. This is the reason the definition quantifies over all codes of the halting ID | `URTM.Spec.StrictToy.weak_out_vacuous`, `strict_out_fails` in [StrictToy.lean](../lean-univ/LeanUniv/StrictToy.lean) |
+| Two tables that satisfy `IsUTMStrict`, compared directly in the nonexistence environment | `URTM.Meta.Sat.isUTMStrict_agree` in [StrictAgree.lean](../legacy/small-urtm/lean-meta/URTMMeta/StrictAgree.lean) |
+
+### Nonexistence: further conditions
+
+| Statement | Lean identifier / module |
+|---|---|
+| For a deterministic table, removing the quintuples whose target is not a source state does not change halting | `URTM.Spec.halts_iff_staySrc` in [Lower42.lean](../legacy/small-urtm/lean-meta/URTMMeta/Lower42.lean) |
+| A table whose halting is computably decidable on its own IDs does not satisfy `IsUTMStrict` | `URTM.Spec.not_isUTMStrict_of_halting_decidable_on` in Lower42.lean |
+| Three conditions on a table `U` with its exits removed (`staySrc U`), each of which excludes `IsUTMStrict U`: at most one symbol; at most one left-moving (or right-moving) quintuple, with the condition on zero-shift quintuples of the theorem of the paper; at most three source states, for tables over the blank and one other symbol | `URTM.Spec.no_UTMStrict_staySrc_one_symbol`, `no_URTMStrict_staySrc_oneL`, `no_URTMStrict_staySrc_oneR` in Lower42.lean; `URTM.Meta.no_URTMStrict_staySrc_three` in [Lower42Three.lean](../legacy/small-urtm/lean-meta/URTMMeta/Lower42Three.lean) |
+| A table that has a quintuple for every source state and every symbol, and whose targets are all source states, never halts from an ID in a source state, and does not satisfy `IsUTMStrict` | `URTM.Spec.not_halts_of_total`, `no_URTMStrict_total` in Lower42.lean |
+| There is a deterministic and reversible Turing machine that no two-state RTM simulates; its halting problem is undecidable | `URTM.Spec.no_two_state_simulates_some_RTM`, `revU_halting_undecidable` in [B1Spec.lean](../legacy/small-urtm/lean-meta/URTMMeta/B1Spec.lean); the reversible machine is built in [RevHist.lean](../legacy/small-urtm/lean-meta/URTMMeta/RevHist.lean) and [B1.lean](../legacy/small-urtm/lean-meta/URTMMeta/B1.lean) |
+| With halting as the end of a computation, no two-state RTM is weakly universal on periodic backgrounds; the periodic words may depend on the input | `URTM.Meta.no_two_state_weakly_universal_halting`, `no_two_state_weakly_universal_halting_single`, `no_two_state_semiweakly_universal_halting` in [Periodic.lean](../legacy/small-urtm/lean-meta/URTMMeta/Periodic.lean); the hypotheses can be met for decidable machines (`weakly_universal_halting_satisfiable`) |
+
+The conditions of the third row allow any number of exits to halting
+pseudo-states. These theorems were proved as parts of a case analysis of
+four-state, two-symbol tables. That analysis is not complete, and this
+snapshot makes no claim about four states and two symbols as a whole.
+
 ## Statements without a Lean theorem in this repository
 
 - The improved three-state conversion applied to the other five original

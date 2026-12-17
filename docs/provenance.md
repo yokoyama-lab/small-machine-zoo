@@ -136,6 +136,25 @@ unchanged. Some comments of the new and changed files are in Japanese or name
 directories and tools of the development repository that are not part of this
 package. All other retained files are unchanged.
 
+The 2026-12-17 update re-extracted from revision `18a8f26b` by the same
+rules. All 468 files retained by the previous snapshot are unchanged in that
+revision. It added the existence roots `LeanUniv.Final9_10`,
+`LeanUniv.Final9_9`, `LeanUniv.Final11_7`, `URTM.CTSH11_7Lockstep`,
+`LeanUniv.FinalSymMergeMin`, `LeanUniv.FinalLockstepMin`, `LeanUniv.Lib`,
+`LeanUniv.LibRecords`, `LeanUniv.StringIDConv`, and `LeanUniv.StrictToy`, and
+the nonexistence roots `URTMMeta.Lower42`, `URTMMeta.Lower42Three`,
+`URTMMeta.LibBounds`, `URTMMeta.StrictAgree`, `URTMMeta.B1Spec`, and
+`URTMMeta.Periodic`, with the 57 modules of their import closure that were not
+yet present. No existing generator, construction record, or generated module
+was changed. The certificate modules `SymMergeMin<k>_<m>.lean` were written by
+`tools/gen_symmerge_min_lean.py`, added with its summary
+`results/symmerge-min-2026-11-09/summary.json`. The certificate modules
+`LockstepMin10_7.lean` and `LockstepMin9_8.lean` were written by a generator
+of the development repository that is not part of this package; Lean checks
+the certificates, so the generators are not needed to verify them. Some
+comments of the new files are in Japanese or name documents, directories, and
+tools of the development repository that are not part of this package.
+
 The extraction preserves the two separate proof environments and their relative
 paths. The verification script checks the copied specification and universality
 definitions for agreement, builds the selected proof roots, and audits their

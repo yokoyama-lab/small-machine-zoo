@@ -5,3 +5,9 @@ import URTMMeta.ThreeStrictAll
 import URTMMeta.MoritaOverSingle
 import URTMMeta.SpecThm
 import URTMMeta.ThreeStrictSpec
+import URTMMeta.Lower42
+import URTMMeta.Lower42Three
+import URTMMeta.LibBounds
+import URTMMeta.StrictAgree
+import URTMMeta.B1Spec
+import URTMMeta.Periodic
