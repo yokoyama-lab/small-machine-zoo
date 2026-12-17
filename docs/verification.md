@@ -295,3 +295,42 @@ numbers as before) the quintuples agree as sets and in order (137, 138, 150,
 and symbols, sending the blank to `0` and the initial state to `0`, makes the
 sets equal; with the direction of one quintuple of the `(10,7)` table
 reversed, no renaming does.
+
+## Snapshot update validation (2026-12-17)
+
+The update was added in six parts (see `provenance.md`). The source PDF
+matched its pinned SHA-256, `tools/prepare.sh` regenerated the tables and
+obtained the Mathlib caches, and `python3 tools/verify.py` passed twice: once
+for the first part alone, and once for all six parts. The first attempt of
+the first run, with the default parallelism under a 36 GB memory limit, was
+killed by the out-of-memory killer while building the existence target; it is
+not counted. Both counted runs used two CPUs (`taskset -c 0-1`),
+`LEAN_NUM_THREADS=2`, and a 40 GB memory limit, and reused build products of
+earlier runs with the same sources. Every module added by the update was
+compiled during a counted run. In the run for all six parts, Lake reported:
+
+| Target | Jobs | Declarations | Theorems | Additional axioms / flagged declarations |
+|---|---:|---:|---:|---|
+| existence | 1,324 | 16,383 | 11,107 | None / none |
+| nonexistence | 1,156 | 9,439 | 7,633 | None / none |
+| traces | 103 | 6,829 | 4,099 | None / none |
+| classic | 32 | 4,498 | 2,540 | None / none |
+| twostate | 41 | 3,406 | 2,857 | None / none |
+
+The copied `Spec` and `Strict` definitions passed the agreement checks, and
+the five entry modules matched the manifest roots. With comments removed,
+none of the new Lean files contains `sorry`, `admit`, `axiom`,
+`native_decide`, or the other forbidden tokens; the only matches are in the
+audit drivers. The definition of `Realized` in `LeanUniv/Lib/Size.lean` and
+its copy in `URTMMeta/LibBounds.lean` were compared and agree.
+`python3 tools/gen_symmerge_min_lean.py check` reproduced the 19 files it
+writes. For the census, `tools/lb42/census.c` reproduced the counts of
+`four-state-two-symbol-map.md` and a `reps.bin` with the recorded SHA-256,
+`tools/lb42/check.py` found no mismatch on a sample of 30,000 classes, the
+eleven tests in `tests/` passed, and the SHA-256 hashes of the programs
+recorded in the one-sided summary match the programs in this package.
+
+Before the update, the new Lean results were also checked in the development
+repository, each by a checker independent of its author: a clean build, the
+axioms of the main theorems, forbidden tokens, and mutations of statements
+and definitions, which were all rejected while unmutated controls built.
