@@ -44,7 +44,15 @@
     "URTM.CTSH11_22Main",
     "URTM.CTSH12_21Main",
     "URTM.KState5",
-    "URTM.Five"
+    "URTM.Five",
+    "URTM.CTSHReadoutMain",
+    "URTM.CTSHReadout3_36654",
+    "URTM.CTSHReadout3_600",
+    "URTM.CTSHReadout4_48",
+    "URTM.CTSHReadout4_79",
+    "URTM.CTSHReadoutConv",
+    "URTM.CTSHReadoutPure",
+    "URTM.NonHalt10_8"
   ],
   "nonexistence_roots": [
     "URTMMeta.Corners",
@@ -641,7 +649,16 @@
     "legacy/small-urtm/lean/URTM/BBRevFam.lean": "eddf137d66114a600b46fd68af933acff895b2405b7d7dcb0f3ec7e1e3c0f5c5",
     "legacy/small-urtm/lean/URTM/BBRevFam1.lean": "06ebe7972d24ec36e6160e54160d4e428b1a28ed17cb9e7e3e74cccfe939591b",
     "legacy/small-urtm/lean/URTM/TSDSweep.lean": "d8c74123ecbc099da0f63d70db6d19a5e9b69cd92930bd55836811252b80f812",
-    "legacy/small-urtm/lean/URTM/TSDSweepTable.lean": "785c5190ad4e7f31dd0059b0ca03f97dfe27c9d9cd2a608e2e0da1ee13e11ac2"
+    "legacy/small-urtm/lean/URTM/TSDSweepTable.lean": "785c5190ad4e7f31dd0059b0ca03f97dfe27c9d9cd2a608e2e0da1ee13e11ac2",
+    "lean/URTM/CTSHReadout.lean": "3fd9c0b9a18e54dd31f33b0352c6c7de257574046f3620630125217108e37f42",
+    "lean/URTM/CTSHReadoutMain.lean": "5f238379cb51bd0707135c9b325effa1e57434405a96f5f8adc4670d6987bdaf",
+    "lean/URTM/CTSHReadout3_36654.lean": "41e6a5286062c5c506a738b33f0de1b1abea6bb08c65c04b5f1177c6a9df2676",
+    "lean/URTM/CTSHReadout3_600.lean": "d6a3211b53c40ee05e9b995ad9925a9e7accc3d19f4a22c01ca9c5e73294d6d3",
+    "lean/URTM/CTSHReadout4_48.lean": "c3dc68db5aba641ec16f060793895a9ef87a8d8e405e077e8ed552a629308e6c",
+    "lean/URTM/CTSHReadout4_79.lean": "6fe145183f5c8bb36984f7005902e8b617d72a88afc71d58877ebd9c2f450709",
+    "lean/URTM/CTSHReadoutConv.lean": "f8b6abc0f050e6e65d4d72d4cd1dd473f1ce7a7e2a3b8578508330202dcbb16c",
+    "lean/URTM/CTSHReadoutPure.lean": "cecf4b68a6c51567c91a5210d88dfd202b8084cc5d1747c5d4a9494aa447f6c8",
+    "lean/URTM/NonHalt10_8.lean": "c9912406d5e3286cc2da69a259ff323c392df5a3e037e32500fba7334daabfee"
   },
   "adapted_files": [
     "tools/gen_all_lean.sh",

@@ -215,6 +215,27 @@ of nonhalting). They are CTSH simulation theorems; this snapshot has no
 | `(12,21)` | `URTM.CTSH.U12_21.urtm12_21_simulates_ctsh` in [CTSH12_21Main.lean](../lean/URTM/CTSH12_21Main.lean) | The reverse-counting block conversion of `(32,3)` |
 | `(94,2)` | `URTM.CTSH.U94_2.urtm94_2_simulates_ctsh` in [CTSH94_2Main.lean](../lean/URTM/CTSH94_2Main.lean) | The two-symbol conversion of `(24,4)` followed by a merge of states |
 
+### Reading the result back from the halting configuration
+
+The CTSH simulation theorems relate a halting computation of the CTSH to a
+halting configuration of the machine. The following theorems add that the
+final string of the CTSH is a function of the halting configuration alone: a
+readout function, which looks only at the tape of the halting configuration
+(not at the CTSH, the input, or the number of steps), returns that string.
+
+| Statement | Lean identifier / module |
+|---|---|
+| General lemmas: reading a tape to the right while a decoder returns letters, Morita's halting conventions, and the derivation of readout theorems from the first two clauses of a simulation theorem | `URTM.CTSH.Readout.readout_of_sim`, `simulates_readout` in [CTSHReadout.lean](../lean/URTM/CTSHReadout.lean) |
+| Readout for Morita's `(10,8)`, `(13,7)`, `(15,6)`, `(17,5)`, `(24,4)`, `(32,3)` and for `(4,88)`, `(7,65)`, `(8,50)` | `URTM.CTSH.Readout.urtm10_8_readout`, `urtm13_7_readout`, `urtm15_6_readout`, `urtm17_5_readout`, `urtm24_4_readout`, `urtm32_3_readout`, `urtm4_88_readout`, `urtm7_65_readout`, `urtm8_50_readout` in [CTSHReadoutMain.lean](../lean/URTM/CTSHReadoutMain.lean) |
+| Readout for `(4,48)`, `(4,79)`, `(6,45)`, `(9,37)`, `(3,600)`, `(3,36654)`, and `(138,2)` | `urtm4_48_readout` in [CTSHReadout4_48.lean](../lean/URTM/CTSHReadout4_48.lean), `urtm4_79_readout` in [CTSHReadout4_79.lean](../lean/URTM/CTSHReadout4_79.lean), `urtm6_45_readout`, `urtm9_37_readout` in [CTSHReadoutPure.lean](../lean/URTM/CTSHReadoutPure.lean), `urtm3_600_readout` in [CTSHReadout3_600.lean](../lean/URTM/CTSHReadout3_600.lean), `urtm3_36654_readout` in [CTSHReadout3_36654.lean](../lean/URTM/CTSHReadout3_36654.lean), `urtm138_2_readout` in [CTSHReadoutConv.lean](../lean/URTM/CTSHReadoutConv.lean) |
+| The test example of Morita's description of `(10,8)` that is marked "It does not halt." does not halt, as a CTSH, as a run of `(10,8)`, and as a run of `(4,88)` | `URTM.CTSH.NonHalt10_8.not_halts`, `urtm10_8_not_halts`, `urtm4_88_not_halts` in [NonHalt10_8.lean](../lean/URTM/NonHalt10_8.lean) |
+
+The nonhalting theorem is about one CTSH `C` and one word `w`, written as
+literals in the Lean file. That they are the example of Morita's description
+file is stated in a comment and was checked by comparing the literals; it is
+not a Lean theorem. These readout theorems complement, and are not needed for,
+the `IsUTMStrict` theorems of the record points.
+
 ### Lower bounds inside the families of the state-reducing conversions
 
 Each bound quantifies over the stated family only. The number of symbols is

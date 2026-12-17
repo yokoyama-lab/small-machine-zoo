@@ -196,6 +196,10 @@ recorded in the manifest as `second_source_commit` with their hashes. The 21
 other modules that these import were already part of the package and are
 identical in both revisions.
 
+A fifth part of the 2026-12-17 update added, from revision `18a8f26b`, the
+readout modules `URTM.CTSHReadout*` and `URTM.NonHalt10_8` (nine modules,
+eight new existence roots).
+
 The extraction preserves the two separate proof environments and their relative
 paths. The verification script checks the copied specification and universality
 definitions for agreement, builds the selected proof roots, and audits their
