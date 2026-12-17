@@ -66,6 +66,9 @@ not in the paper. They are listed with their Lean names and their scope in
   `U_{15,2}`; Kudlek and Rogozhin `UTM(3,9)`; Rogozhin `UTM(4,6)`,
   `UTM(2,18)`), simulate bi-tag systems or 2-tag systems under the stated
   hypotheses;
+- for reversible two-state tables on the blank tape, the exact maximum number
+  of steps of a halting run, `max (m(m+1)) (2(m−1)(m−2)+1)` for `m` symbols,
+  and a logarithmic bound on the depth of a sweep;
 - further conditions under which a table is not universal, a reversible
   machine that no two-state RTM simulates, and nonexistence of weakly universal
   two-state RTMs on periodic backgrounds when halting ends a computation.

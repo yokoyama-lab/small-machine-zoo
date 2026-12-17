@@ -181,6 +181,21 @@ records of the development repository. The per-class certificates of that
 run, and the certificates of the computations on the remaining classes by a
 collaborator, are not part of this package.
 
+A fourth part of the 2026-12-17 update added theorems on two-state
+reversible tables as a fifth verification target: the library `TwoStateBB` of
+`legacy/small-urtm/lean`, with the new entry module `TwoStateBB.lean`, the
+roots `two_state_roots` of the manifest, and the audit driver
+`tests/AxSweepBB.lean` there. The modules `BBRev2Upper`, `BBRevFam`,
+`BBRevFam1`, `TSDSweep`, and `TSDSweepTable` are unchanged from revision
+`18a8f26b`. The twelve modules `BBRev2Budgets`, `BBRev2Exact`,
+`BBRev2ExactLower`, `BBRev2HaltRight`, `BBRev2HaltRoot`,
+`BBRev2HaltRootSmall`, `BBRev2One`, `BBRev2Orbit`, `BBRev2PeriodPrefix`,
+`BBRev2Transfer`, `BBRev2Triangle`, and `BBRev2UpperFocus` are unchanged from
+a second revision of the development repository, `187ee770`, which is
+recorded in the manifest as `second_source_commit` with their hashes. The 21
+other modules that these import were already part of the package and are
+identical in both revisions.
+
 The extraction preserves the two separate proof environments and their relative
 paths. The verification script checks the copied specification and universality
 definitions for agreement, builds the selected proof roots, and audits their

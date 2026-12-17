@@ -36,7 +36,8 @@ def check_roots():
     for key, entry in [('existence_roots','lean-univ/LeanUniv.lean'),
                        ('nonexistence_roots','legacy/small-urtm/lean-meta/URTMMeta.lean'),
                        ('trace_roots','lean/PaperTraces.lean'),
-                       ('classic_utm_roots','lean/UTM.lean')]:
+                       ('classic_utm_roots','lean/UTM.lean'),
+                       ('two_state_roots','legacy/small-urtm/lean/TwoStateBB.lean')]:
         imported = [x.split()[1] for x in (ROOT/entry).read_text().splitlines()
                     if x.startswith('import ')]
         if sorted(imported) != sorted(manifest[key]):
@@ -45,7 +46,7 @@ def check_roots():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--target', choices=['all','existence','nonexistence','traces','classic'], default='all')
+    parser.add_argument('--target', choices=['all','existence','nonexistence','traces','classic','twostate'], default='all')
     args = parser.parse_args()
     logs = ROOT / 'out/verification'
     logs.mkdir(parents=True, exist_ok=True)
@@ -56,6 +57,7 @@ def main():
         ('nonexistence','legacy/small-urtm/lean-meta','URTMMeta','tests/AxSweep.lean'),
         ('traces','lean','PaperTraces','tests/AxSweep.lean'),
         ('classic','lean','UTM','tests/AxSweepUTM.lean'),
+        ('twostate','legacy/small-urtm/lean','TwoStateBB','tests/AxSweepBB.lean'),
     ]:
         if args.target not in ('all',name): continue
         run(['lake','build',target],project,logs/(name+'-build.log'))

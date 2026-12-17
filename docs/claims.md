@@ -267,6 +267,28 @@ stated because the machines do not simulate the excluded cases as encoded;
 kind. The comparison of the Lean tables with the tables of the papers was made
 in the development repository and is not reproduced by this package.
 
+### Two-state reversible machines: sweep depth and running time
+
+These theorems concern quintuple tables whose states are `0` and `1`, without
+zero-shift quintuples, with symbols below `m` (`QClosed tbl m`), started on
+the blank tape in state `0`. A run that halts after `T` moves is counted as
+`T + 1` steps, so the step at which no quintuple applies is counted. The
+upper bounds assume reversibility and do not assume determinism. They are not
+statements about universality.
+
+| Statement | Lean identifier |
+|---|---|
+| For every `m ≥ 1`, every halting run takes at most `max (m(m+1)) (2(m−1)(m−2)+1)` steps, and a deterministic reversible table with these properties attains this number | `URTM.TwoState.bbrev2_exact_upper`, `bbrev2_exact` in [BBRev2Exact.lean](../legacy/small-urtm/lean/URTM/BBRev2Exact.lean); the bound is `bbrev2SharpBound` in [BBRev2Budgets.lean](../legacy/small-urtm/lean/URTM/BBRev2Budgets.lean) |
+| Earlier, weaker upper bounds: at most `2(m+1)²` steps for `m ≥ 1`, and at most `2m²+1` steps for `m ≥ 4` | `URTM.TwoState.bbrev2_upper`, `bbrev2_upper_improved` in [BBRev2Upper.lean](../legacy/small-urtm/lean/URTM/BBRev2Upper.lean) |
+| Two families of deterministic reversible tables: one halts after `m(m+1)` steps for `m ≥ 2`, the other after `2m²−6m+5` steps for `m ≥ 4` | `URTM.TwoState.bbrev2_lower_fam1`, `bbrev2_lower_max` in [BBRevFam1.lean](../legacy/small-urtm/lean/URTM/BBRevFam1.lean); `bbrev2_lower` in [BBRevFam.lean](../legacy/small-urtm/lean/URTM/BBRevFam.lean) |
+| Sweep depth: if the tape is blank from cell `k` on, the head starts left of `k`, has returned left of `k` at time `T`, and has reached cell `k + d` before, then `2 ^ (d / (4·nsym)) ≤` the number of entries into cell `k` up to time `T`. The depth of a sweep is therefore logarithmic in the number of entries | `URTM.TwoState.AliveRun.sweep_depth` in [TSDSweep.lean](../legacy/small-urtm/lean/URTM/TSDSweep.lean); for reversible two-state quintuple tables, `qsweep_depth_rev2` in [TSDSweepTable.lean](../legacy/small-urtm/lean/URTM/TSDSweepTable.lean) |
+
+The exact value of the first row is for this class only: two states, moves
+left and right only, the blank initial tape, and halting by an undefined
+transition counted as one step. Zero-shift quintuples, other halting
+conventions, other initial tapes, and tables with a choice among applicable
+quintuples other than the first one in the list are outside the statement.
+
 ## Statements without a Lean theorem in this repository
 
 - The improved three-state conversion applied to the other five original

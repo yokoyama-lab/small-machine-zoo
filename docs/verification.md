@@ -26,9 +26,9 @@ optimization campaign.
 python3 tools/verify.py
 ```
 
-The default command builds all four targets below, checks equality of copied
+The default command builds all five targets below, checks equality of copied
 definitions, checks that the entry modules `LeanUniv.lean`, `URTMMeta.lean`,
-`PaperTraces.lean`, and `UTM.lean` import exactly the roots listed in `docs/source-manifest.json`,
+`PaperTraces.lean`, `UTM.lean`, and `TwoStateBB.lean` import exactly the roots listed in `docs/source-manifest.json`,
 and audits the imported theorem environments for axioms outside
 `propext`, `Classical.choice`, and `Quot.sound`. Any failed build or unexpected
 axiom makes the command fail; it never substitutes a missing proof.
@@ -40,11 +40,13 @@ python3 tools/verify.py --target existence
 python3 tools/verify.py --target nonexistence
 python3 tools/verify.py --target traces
 python3 tools/verify.py --target classic
+python3 tools/verify.py --target twostate
 ```
 
 Build logs are saved under `out/verification/`. The classic target builds the
 library `UTM` of `lean/` (seven small universal Turing machines of the
-literature); it does not use Mathlib or the generated tables. The nonexistence target includes
+literature); it does not use Mathlib or the generated tables. The twostate target builds the
+library `TwoStateBB` of `legacy/small-urtm/lean`, also without Mathlib. The nonexistence target includes
 the exhaustive three-state proof, not just the two-state theorem. The traces
 target includes the large `(3,36654)` examples, both by running the table and
 through the step counts of Lemmas 5.9 and 5.10. Allow substantial time and
