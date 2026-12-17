@@ -193,6 +193,9 @@ The conditions of the third row allow any number of exits to halting
 pseudo-states. These theorems were proved as parts of a case analysis of
 four-state, two-symbol tables. That analysis is not complete, and this
 snapshot makes no claim about four states and two symbols as a whole.
+[four-state-two-symbol-map.md](four-state-two-symbol-map.md) counts the
+classes of tables to which each theorem applies and records what is known by
+computation about the others; the counts are computations, not Lean theorems.
 
 ### CTSH simulation by six earlier tables
 

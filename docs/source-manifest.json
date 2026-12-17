@@ -627,7 +627,16 @@
     "lean/UTM/R46Core.lean": "ad4cc34cd60e82774c55cab8dd21844c8590534462cce8e275162e306f6384cd",
     "lean/UTM/R46Paper.lean": "0758046129b91ab677c377498a7134ff10c1bbd02152d9ca53f6b13f0dd93a32",
     "lean/UTM/R46Table.lean": "fa34232e40757ed17cc3a82665b4a39a28059b449826f5687acabd04c655ba89",
-    "lean/UTM/Tape.lean": "3c2eeea936a8132e1765b1b58f3742525b48e9cb9f8cf58f1a9f609fd1edb851"
+    "lean/UTM/Tape.lean": "3c2eeea936a8132e1765b1b58f3742525b48e9cb9f8cf58f1a9f609fd1edb851",
+    "tools/lb42/census.c": "48a8b405666978298db0e54ff6662694f2b362ece7a0fe1573ca9dd361940c94",
+    "tools/lb42/check.py": "54b8638673088197b7b81c0859ba0847c1179a0271d14407cf6247bea43f20c0",
+    "tools/lb42/check_cf.py": "1c4bca65c3e4bac39559b2b38898ac3162e4e3c78de815e1a377b40b02489334",
+    "tools/lb42/scan_one_sided.py": "b548d97f5ae31e69c6175735e342093dbc48eaeba2900a6498ee11fce42653de",
+    "tools/lb42/summarize_one_sided.py": "01a598b9181db111725b6ce5adfa5e5de4cac3bcb021540bce85006862f76156",
+    "tests/test_lb42_scan.py": "8eeaabb46ea68fc045c748cd08317c124259ac06ef2f2a4fdbcd4c706cb32ab1",
+    "tests/test_lb42_summary.py": "6cd944fb9368415b107a01717ca50ea7b192d139fdce13ac29c4ed38948fbcde",
+    "legacy/small-urtm/tools/small_nf_survey.py": "52fecfedfafbeb8b369f0c2fa36c88761d8c4ec6589a176f01c80120ed1e7d58",
+    "results/lb42-one-sided-2026-11-12/summary.json": "be304b5fb396484f2fde394b723cadf290c470490024bd6ab51b63f47e2f90cd"
   },
   "adapted_files": [
     "tools/gen_all_lean.sh",

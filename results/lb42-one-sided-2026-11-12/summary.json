@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "census_sha256": "6b8d0b30714fbf3b5dffbddbf86584aa46b759fac6f513ef40ba07f6482b9435",
+  "scanner_sha256": "b548d97f5ae31e69c6175735e342093dbc48eaeba2900a6498ee11fce42653de",
+  "checker_sha256": "52fecfedfafbeb8b369f0c2fa36c88761d8c4ec6589a176f01c80120ed1e7d58",
+  "classifier_sha256": "54b8638673088197b7b81c0859ba0847c1179a0271d14407cf6247bea43f20c0",
+  "visit_fuel": 16,
+  "closure_fuel": 12,
+  "shards": 8,
+  "limit": null,
+  "evidence_level": 3,
+  "classes": 119031,
+  "counts": {
+    "CHECKED": 119031,
+    "UNKNOWN": 0
+  },
+  "by_side": {
+    "negative:CHECKED": 83219,
+    "positive:CHECKED": 35812
+  },
+  "census_membership_verified": true,
+  "aggregator_sha256": "01a598b9181db111725b6ce5adfa5e5de4cac3bcb021540bce85006862f76156",
+  "certificate_statistics": {
+    "total": 238062,
+    "distinct_ordered_certificates": 32,
+    "max_words": 4,
+    "max_word_length": 2,
+    "max_bound": 6
+  },
+  "results_sha256_by_shard": {
+    "0": "1e35ec929e57c06caa03e2cc791f69182752e65ef73f6c67afa9d68ecd482c2f",
+    "1": "c6380a14a385f75c36174954c43d14edf227f3a17e9eb99a44b4e4e0530ba8f2",
+    "2": "f6d5c8a1e54a30ec20365e370e4f839b7ab72445289c744e54c4c4e5b32510ce",
+    "3": "e18e54cb5df5662e49ea93de95b1b3486df4e1527e6a112221345600a2857f37",
+    "4": "bff16cba5bbed7f3a97d241bec817a05ba8b4b21c6057a9d8b3b8e95c1ad46ac",
+    "5": "bf7c06ec9f9d66dee3dcd4069023b8bc33c6dfd881f060e705cd01105eb2d27d",
+    "6": "deb1d525b30a4b8d7f19b3048226b66577c09550a32d199126200b1f50b917d0",
+    "7": "c8a673c75a486aa294608470a8eb76f8f4e958611c3a7808a460162bd217ac35"
+  },
+  "claim": "Python closure certificates only; not a Lean nonuniversality result"
+}

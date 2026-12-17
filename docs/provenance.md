@@ -169,6 +169,18 @@ Lean files. In the development repository the tables were compared with the
 tables of the source papers by extraction scripts or by two independent
 transcriptions; those scripts and the papers are not part of this package.
 
+A third part of the 2026-12-17 update added the programs of the census of
+four-state, two-symbol tables (`tools/lb42/`, their tests in `tests/`, and the
+closure checker `legacy/small-urtm/tools/small_nf_survey.py`) and the summary
+of the run of 2026-11-12 on the one-sided classes
+(`results/lb42-one-sided-2026-11-12/summary.json`), unchanged from the same
+revision. `tools/lb42/check_cf.py` belongs to the two classes whose Lean
+proofs are not yet part of this package. The note
+`docs/four-state-two-symbol-map.md` was written for this package from the
+records of the development repository. The per-class certificates of that
+run, and the certificates of the computations on the remaining classes by a
+collaborator, are not part of this package.
+
 The extraction preserves the two separate proof environments and their relative
 paths. The verification script checks the copied specification and universality
 definitions for agreement, builds the selected proof roots, and audits their
