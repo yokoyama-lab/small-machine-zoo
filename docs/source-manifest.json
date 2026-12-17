@@ -67,7 +67,8 @@
     "URTMMeta.LibBounds",
     "URTMMeta.StrictAgree",
     "URTMMeta.B1Spec",
-    "URTMMeta.Periodic"
+    "URTMMeta.Periodic",
+    "URTMMeta.MapCF"
   ],
   "copied_sha256": {
     "lean-univ/LeanUniv/Agree.lean": "b01e7adb12cae91cd6fe0fe742b860c067974faabe0cdad19901c8ed91e6a9b5",
@@ -658,7 +659,15 @@
     "lean/URTM/CTSHReadout4_79.lean": "6fe145183f5c8bb36984f7005902e8b617d72a88afc71d58877ebd9c2f450709",
     "lean/URTM/CTSHReadoutConv.lean": "f8b6abc0f050e6e65d4d72d4cd1dd473f1ce7a7e2a3b8578508330202dcbb16c",
     "lean/URTM/CTSHReadoutPure.lean": "cecf4b68a6c51567c91a5210d88dfd202b8084cc5d1747c5d4a9494aa447f6c8",
-    "lean/URTM/NonHalt10_8.lean": "c9912406d5e3286cc2da69a259ff323c392df5a3e037e32500fba7334daabfee"
+    "lean/URTM/NonHalt10_8.lean": "c9912406d5e3286cc2da69a259ff323c392df5a3e037e32500fba7334daabfee",
+    "legacy/small-urtm/lean-meta/URTMMeta/FourA.lean": "f47558d416010c3226974061ef23ec16a7c005f60f19f732963cbc3455ace46e",
+    "legacy/small-urtm/lean-meta/URTMMeta/FourC.lean": "0ad77062aa76c565b940dbd71693559ac300838be1cfa32d295a2506c603154b",
+    "legacy/small-urtm/lean-meta/URTMMeta/FourCStrict.lean": "a1efe22771c2f9e721291f1e4db032e4b1b9243d0bd7ee19b42394beca5cc670",
+    "legacy/small-urtm/lean-meta/URTMMeta/PotentialBridge.lean": "3a0e6815d4027cf46e015a74276316f4bb781d3b237f47311294db893d18650f",
+    "legacy/small-urtm/lean-meta/URTMMeta/MapCF.lean": "494d07deb5edea7d424cc842f0f94642503816d039307a1bdbb641519c23a826",
+    "legacy/small-urtm/lean/URTM/SmallDecide.lean": "b4a9c426cf405d65ee620d43c751d2cc08190655ae465f8f6ecdcf2a89352194",
+    "legacy/small-urtm/lean/URTM/SmallEnum.lean": "c0555da9bd37eb506a87ffaa65389dbcec2c22c215bb436f6d769b4ec7078e0d",
+    "legacy/small-urtm/lean/URTM/SmallNorm.lean": "efe57d92a26f85be4d99c0f4b643c510f7a463d241f1ffeb76dcc7914414d4c1"
   },
   "adapted_files": [
     "tools/gen_all_lean.sh",

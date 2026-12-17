@@ -82,19 +82,33 @@ order A, B, C, D, E.
 |---|---|---:|---|
 | A | The symbol `1` is neither read nor written | 170 | `URTM.Spec.no_UTMStrict_staySrc_one_symbol` in [Lower42.lean](../legacy/small-urtm/lean-meta/URTMMeta/Lower42.lean) |
 | B | At most three source states | 405,950 | `URTM.Meta.no_URTMStrict_staySrc_three` in [Lower42Three.lean](../legacy/small-urtm/lean-meta/URTMMeta/Lower42Three.lean) |
-| C | The graph of states (an edge from the source to the target of each quintuple) is not strongly connected | 1,047,870 | Not in this snapshot (see below) |
+| C | The graph of states (an edge from the source to the target of each quintuple) is not strongly connected | 1,047,870 | `URTM.Meta.MapCF.no_URTMStrict_notSC` in [MapCF.lean](../legacy/small-urtm/lean-meta/URTMMeta/MapCF.lean) |
 | D | All eight cells are filled (the classes that are not strongly connected are already in C) | 58,225 | `URTM.Spec.no_URTMStrict_total` in Lower42.lean |
 | E | At most one left-moving quintuple, and no zero-shift quintuple enters its source state; or the same with right-moving | 306,458 | `URTM.Spec.no_URTMStrict_staySrc_oneL`, `no_URTMStrict_staySrc_oneR` in Lower42.lean |
 
-The classes A, B, D, and E together are 770,803 of the 2,071,479 classes
-(37.2 %). For each of them the stated theorem applies to every table of the
-class and gives `¬ IsUTMStrict U`.
+For each of these classes the stated theorem applies to every table of the
+class and gives `¬ IsUTMStrict U`. Together with the 12,143 classes of F
+below, the covered classes are 1,830,816 of the 2,071,479 (88.4 %).
 
-For class C, and for the 12,143 remaining classes in which every cycle of the
-graph of states has displacement zero (class F below), Lean proofs exist in
-the development repository. They are not part of this snapshot: their final
-independent check was not complete when this note was written. With C and F
-the covered classes would be 1,830,816 (88.4 %).
+The hypotheses of the theorems for C and F are the definitions of the
+classes. For C (`no_URTMStrict_notSC`): `U` is deterministic and reversible,
+`staySrc U` has at most four source states, some source state `b` cannot be
+reached from some source state `a`, and the symbols are `0` and one `σ ≠ 0`.
+The proof takes the set of states reachable from `a` as a closed block and
+decides halting on the two blocks (`URTM.Meta.two_block_halting_computable`
+in [FourC.lean](../legacy/small-urtm/lean-meta/URTMMeta/FourC.lean),
+`no_URTMStrict_staySrc_twoBlock` in
+[FourCStrict.lean](../legacy/small-urtm/lean-meta/URTMMeta/FourCStrict.lean)).
+For F (`no_URTMStrict_zeroCycles`): `U` is deterministic, the graph of states
+of `staySrc U` is strongly connected, and every simple cycle has displacement
+zero; the numbers of states and symbols are arbitrary. The proof builds a
+potential `φ` on the states with `shift d = φ q − φ p` for every quintuple,
+so that the head stays within finitely many cells
+(`URTM.Spec.no_UTMStrict_staySrc_potential` in
+[PotentialBridge.lean](../legacy/small-urtm/lean-meta/URTMMeta/PotentialBridge.lean),
+contributed by a collaborator and included byte for byte).
+`tools/lb42/check_cf.py` independently computes the block and the potential
+for every class of C and F.
 
 ## The remaining classes
 
@@ -105,7 +119,7 @@ displacements of the cycles of the graph of states.
 
 | Part | Classes | Status |
 |---|---:|---|
-| F: every cycle has displacement zero | 12,143 | Lean proof in the development repository, not in this snapshot |
+| F: every cycle has displacement zero | 12,143 | `URTM.Meta.MapCF.no_URTMStrict_zeroCycles` in MapCF.lean |
 | One-sided: cycles of nonzero displacement exist and all have the same sign (83,219 negative and 35,812 positive, for the orientation of the representative) | 119,031 | A closure certificate on each side was found and replayed by a Python checker for every class (238,062 certificates). This is a computation, not a Lean theorem |
 | Core: cycles of both signs | 121,632 | See below |
 
@@ -142,8 +156,7 @@ An undecided class is evidence neither for nor against universality.
 | | Classes | Share |
 |---|---:|---:|
 | All | 2,071,479 | 100 % |
-| A, B, D, E: Lean theorems of this package | 770,803 | 37.21 % |
-| C, F: Lean proofs in the development repository, not in this snapshot | 1,060,013 | 51.17 % |
+| A to F: Lean theorems of this package | 1,830,816 | 88.38 % |
 | One-sided: Python closure certificates | 119,031 | 5.75 % |
 | Core with certificates by computation | 118,831 | 5.74 % |
 | Core, undecided | 2,801 | 0.14 % |

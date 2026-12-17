@@ -174,8 +174,7 @@ four-state, two-symbol tables (`tools/lb42/`, their tests in `tests/`, and the
 closure checker `legacy/small-urtm/tools/small_nf_survey.py`) and the summary
 of the run of 2026-11-12 on the one-sided classes
 (`results/lb42-one-sided-2026-11-12/summary.json`), unchanged from the same
-revision. `tools/lb42/check_cf.py` belongs to the two classes whose Lean
-proofs are not yet part of this package. The note
+revision. The note
 `docs/four-state-two-symbol-map.md` was written for this package from the
 records of the development repository. The per-class certificates of that
 run, and the certificates of the computations on the remaining classes by a
@@ -199,6 +198,14 @@ identical in both revisions.
 A fifth part of the 2026-12-17 update added, from revision `18a8f26b`, the
 readout modules `URTM.CTSHReadout*` and `URTM.NonHalt10_8` (nine modules,
 eight new existence roots).
+
+A sixth part of the 2026-12-17 update added, from revision `18a8f26b`, the
+nonexistence root `URTMMeta.MapCF` with the modules `FourA`, `FourC`,
+`FourCStrict`, `PotentialBridge`, and `MapCF` of `lean-meta` and the modules
+`SmallDecide`, `SmallEnum`, and `SmallNorm` of `legacy/small-urtm/lean`.
+`PotentialBridge.lean` was written by a collaborator and is unchanged from
+the file received (SHA-256
+`3a0e6815d4027cf46e015a74276316f4bb781d3b237f47311294db893d18650f`).
 
 The extraction preserves the two separate proof environments and their relative
 paths. The verification script checks the copied specification and universality

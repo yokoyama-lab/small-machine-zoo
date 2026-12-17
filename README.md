@@ -77,7 +77,7 @@ None of these is a claim of minimality over all URTMs. Whether a four-state,
 two-symbol URTM exists remains open;
 [docs/four-state-two-symbol-map.md](docs/four-state-two-symbol-map.md) records
 which classes of such tables are excluded by the theorems of this package
-(770,803 of 2,071,479 classes) and what is known by computation about the
+(1,830,816 of 2,071,479 classes) and what is known by computation about the
 others.
 
 Lean checks the formal theorems relative to the definitions. This does not
