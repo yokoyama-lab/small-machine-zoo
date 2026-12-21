@@ -43,4 +43,9 @@ theorem exists_urtm_8_26 :
       IsUTMStrict U :=
   ⟨M8_26.U, M8_26.U_det, M8_26.U_rev, M8_26.U_counts.1, M8_26.U_counts.2, M8_26.isUTMStrict_U⟩
 
+theorem exists_urtm_9_26 :
+    ∃ U : List Quint, Deterministic U ∧ Reversible U ∧ NStates U = 9 ∧ NSyms U = 26 ∧
+      IsUTMStrict U :=
+  ⟨M9_26.U, M9_26.U_det, M9_26.U_rev, M9_26.U_counts.1, M9_26.U_counts.2, M9_26.isUTMStrict_U⟩
+
 end URTM.Univ.FinalMerge
