@@ -228,5 +228,6 @@ unchanged.
 
 The update of 2026-12-30 added the modules `URTM.TSDSweepSharp` and
 `URTMMeta.SweepSharp` (one new root each for the targets `twostate` and
-`nonexistence`). They were written in this repository and have no counterpart
-in the development repository.
+`nonexistence`), and later on the same day `URTM.TSDSweepCounter` (one new root
+for `twostate`). They were written in this repository and have no counterpart in
+the development repository.

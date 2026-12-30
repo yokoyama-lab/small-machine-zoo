@@ -294,7 +294,7 @@ in the development repository and is not reproduced by this package.
 
 These theorems concern quintuple tables whose states are `0` and `1`, without
 zero-shift quintuples, with symbols below `m` (`QClosed tbl m`), started on
-the blank tape in state `0`. The two rows on the sweep depth are more general:
+the blank tape in state `0`. The rows on the sweep depth are more general:
 the two states may have any names, the run may start in either state, and only
 the tape from cell `k` on has to be blank. A run that halts after `T` moves is counted as
 `T + 1` steps, so the step at which no quintuple applies is counted. The
@@ -308,6 +308,7 @@ statements about universality.
 | Two families of deterministic reversible tables: one halts after `m(m+1)` steps for `m ≥ 2`, the other after `2m²−6m+5` steps for `m ≥ 4` | `URTM.TwoState.bbrev2_lower_fam1`, `bbrev2_lower_max` in [BBRevFam1.lean](../legacy/small-urtm/lean/URTM/BBRevFam1.lean); `bbrev2_lower` in [BBRevFam.lean](../legacy/small-urtm/lean/URTM/BBRevFam.lean) |
 | Sweep depth: if the tape is blank from cell `k` on, the head starts left of `k`, has returned left of `k` at time `T`, and has reached cell `k + d` before, then `2 ^ (d / (4·nsym)) ≤` the number of entries into cell `k` up to time `T`. The depth of a sweep is therefore logarithmic in the number of entries | `URTM.TwoState.AliveRun.sweep_depth` in [TSDSweep.lean](../legacy/small-urtm/lean/URTM/TSDSweep.lean); for reversible two-state quintuple tables, `qsweep_depth_rev2` in [TSDSweepTable.lean](../legacy/small-urtm/lean/URTM/TSDSweepTable.lean) |
 | Sweep depth, sharp form (added 2026-12-30): if the tape is blank from cell `k` on and the head is left of `k` at the start and at time `T`, then `e(k+1) + ⌈e(k)/m⌉ ≤ e(k)`, where `e(x)` is the number of entries into cell `x` up to time `T`. If, in addition, cell `k + d` has been reached, then `m^d ≤ (m−1)^d · e(k)`; hence `d = 0` for `m = 1`, `2^d ≤ e(k)` for `m = 2`, and `d ≤ m · ln e(k)` for every `m` | `URTM.TwoState.qsweep_step_sharp_rev2`, `qsweep_depth_sharp_rev2`, `depth_one`, `depth_two` in [TSDSweepSharp.lean](../legacy/small-urtm/lean/URTM/TSDSweepSharp.lean); the form with the natural logarithm, `qsweep_depth_log_rev2` in [SweepSharp.lean](../legacy/small-urtm/lean-meta/URTMMeta/SweepSharp.lean) |
+| The sharp bound is attained for `m = 2` (added 2026-12-30): the binary counter with the quintuples `[A,0,0,+,B]`, `[A,1,0,-,A]`, `[B,0,1,-,A]`, `[B,1,1,+,B]`, started in state `A` on cell `-1` of the blank tape, returns from its `r`-th entry into cell `0` for every `r ≥ 1`, and the rightmost cell visited by then is `⌊log₂ r⌋`. Hence for every `d` there is a time at which the head is left of cell `0`, cell `d` has been visited, and the number of entries into cell `0` is `2^d` | `URTM.TwoState.ctr_counter`, `ctr_attains`; the table is `ctrTbl`, with `ctr_table` for reversibility, determinism, and the symbols, in [TSDSweepCounter.lean](../legacy/small-urtm/lean/URTM/TSDSweepCounter.lean) |
 
 The exact value of the first row is for this class only: two states, moves
 left and right only, the blank initial tape, and halting by an undefined

@@ -732,7 +732,8 @@
     "URTM.BBRevFam1",
     "URTM.TSDSweep",
     "URTM.TSDSweepTable",
-    "URTM.TSDSweepSharp"
+    "URTM.TSDSweepSharp",
+    "URTM.TSDSweepCounter"
   ],
   "second_source_commit": "187ee770e5a2c37fb33df6871a06c1b08bc322d3",
   "second_source_copied_sha256": {
