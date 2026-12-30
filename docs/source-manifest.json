@@ -68,7 +68,8 @@
     "URTMMeta.StrictAgree",
     "URTMMeta.B1Spec",
     "URTMMeta.Periodic",
-    "URTMMeta.MapCF"
+    "URTMMeta.MapCF",
+    "URTMMeta.SweepSharp"
   ],
   "copied_sha256": {
     "lean-univ/LeanUniv/Agree.lean": "b01e7adb12cae91cd6fe0fe742b860c067974faabe0cdad19901c8ed91e6a9b5",
@@ -730,7 +731,8 @@
     "URTM.BBRevFam",
     "URTM.BBRevFam1",
     "URTM.TSDSweep",
-    "URTM.TSDSweepTable"
+    "URTM.TSDSweepTable",
+    "URTM.TSDSweepSharp"
   ],
   "second_source_commit": "187ee770e5a2c37fb33df6871a06c1b08bc322d3",
   "second_source_copied_sha256": {

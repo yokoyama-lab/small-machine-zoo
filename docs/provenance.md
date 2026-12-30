@@ -225,3 +225,8 @@ generator and `docs/four-state-two-symbol-proof.md` were written for this
 package. The generated modules are attached to the release
 `urtm42-2026-12-27`. The verification targets and `source-manifest.json` are
 unchanged.
+
+The update of 2026-12-30 added the modules `URTM.TSDSweepSharp` and
+`URTMMeta.SweepSharp` (one new root each for the targets `twostate` and
+`nonexistence`). They were written in this repository and have no counterpart
+in the development repository.
