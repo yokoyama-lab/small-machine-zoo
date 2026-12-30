@@ -10,12 +10,13 @@
   For `m = 2` it is the binary counter `ctrTbl` (`ctrM_two`).
 
   * `Dseq m`        : `D 0 = 1`, `D (δ+1) = ⌈m * D δ / (m-1)⌉`.
-  * `ctrM_inc`      : one sweep into `[k, ∞)`, with the number of entries into every cell.
+  * `ctrM_inc`      : one sweep after an entry into `k`, with the number of entries into every
+                      cell to the right of `k`.
   * `ctrM_counter`  : for every `r ≥ 1` the head returns from its `r`-th entry into cell `0`; then
                       `e(x+1) + ⌈e(x)/m⌉ = e(x)` for every `x ≥ 0`, and the rightmost cell visited
                       is the largest `δ` with `D δ ≤ r`.
   * `qsweep_depth_exact_rev2` : for every reversible table with two states, under the hypotheses of
-                      `qsweep_step_sharp_rev2`, a visit to `k + δ` implies `D δ ≤ e(k)`.
+                      `qsweep_step_sharp_rev2` and `2 ≤ nsym`, a visit to `k + δ` implies `D δ ≤ e(k)`.
   * `ctrM_attains`  : for every `m ≥ 2` and `δ` that bound is an equality at some time.
   * `Dseq_growth`   : `(D δ + m - 2) * (m-1)^δ ≤ (m-1) * m^δ`.
 -/
@@ -26,7 +27,8 @@ namespace URTM.TwoState
 
 /-! ## 1. Arithmetic -/
 
-/-- `n - ⌈n/m⌉`: the number of entries into the next cell after `n` entries into a cell. -/
+/-- `n - ⌈n/m⌉`: the number of entries into the next cell when the head of `ctrM m` has returned from
+    its `n`-th entry into a cell. -/
 def Fm (m n : Nat) : Nat := n - (n + m - 1) / m
 
 /-- `Fm m` applied `i` times. -/
@@ -131,7 +133,8 @@ theorem le_Fm_iff {m : Nat} (hm : 2 ≤ m) (D n : Nat) :
     rw [Nat.mul_add, Nat.mul_add] at h1
     omega
 
-/-- After `r` entries into cell `0` the cell `δ` has been entered if and only if `D δ ≤ r`. -/
+/-- `D δ ≤ r` if and only if `Fit m δ r ≥ 1`. For `ctrM m` this says that cell `δ` has been entered when
+    the head has returned from its `r`-th entry into cell `0`. -/
 theorem Dseq_le_iff {m : Nat} (hm : 2 ≤ m) : ∀ d r, Dseq m d ≤ r ↔ 1 ≤ Fit m d r
   | 0, _ => Iff.rfl
   | d + 1, r => by
@@ -711,8 +714,8 @@ theorem ctrM_attains {m : Nat} (hm : 2 ≤ m) (d : Nat) : ∃ T, QAlive (ctrM m)
   have := hmax d (Nat.le_refl _)
   exact ⟨T, hA, fun _ _ => rfl, by decide, by rw [hP]; decide, ⟨t, ht, by omega⟩, hE⟩
 
-/-- The table is reversible and deterministic, its next states are `0` and `1`, and it uses the
-    symbols `0, …, m-1`. -/
+/-- The table is reversible and deterministic, its next states are `0` and `1`, and a rule
+    that reads a symbol below `m` writes a symbol below `m`. -/
 theorem ctrM_table {m : Nat} (hm : 2 ≤ m) : reversible (ctrM m) = true ∧
     deterministic (ctrM m) = true ∧ (∀ r ∈ ctrM m, r.q = 0 ∨ r.q = 1) ∧ QClosed (ctrM m) m :=
   ⟨ctrM_reversible m, ctrM_deterministic m, ctrM_states m, ctrM_closed hm⟩
